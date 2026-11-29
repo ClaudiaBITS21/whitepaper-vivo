@@ -26,3 +26,7 @@ Es un sitio estático: no necesita compilación, dependencias ni backend.
 - Para sumar una fuente: leerla entera, completar todos los campos de `sources.js` y no publicar citas sin copiarlas del original.
 - La marca textual es provisional: reemplazarla por el logo oficial del Mediakit.
 - El sitio no recopila datos. El progreso de lectura se guarda solo en el navegador de cada persona.
+
+## Compartir
+
+`og-image.png` (1200×630) es la vista previa que muestran WhatsApp y otras redes al compartir el enlace; `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` e `icon-512.png` son los íconos. Las etiquetas `og:` de `index.html` usan la URL absoluta de GitHub Pages: si el sitio se muda de dominio, hay que actualizarlas.
