@@ -14,13 +14,15 @@ Es un sitio estático: no necesita compilación, dependencias ni backend.
 ## Archivos
 
 - `index.html`: estructura y estilos (paleta y tipografías del Mediakit de Bitcoin.ar: Space Grotesk e Inter).
-- `content.js`: los 12 capítulos y las fuentes del archivo histórico. Es el lugar para ampliar contenido.
-- `app.js`: navegación, progreso de lectura, diccionario de palabras nuevas y laboratorios.
+- `content.js`: los 12 capítulos. Cada uno tiene: la idea, el problema que resuelve, cómo funciona paso a paso, un caso contado de punta a punta, por qué funciona, errores comunes, de 2008 a hoy y una pregunta para pensar.
+- `sources.js`: el archivo de Satoshi curado. Cada entrada es un correo o post concreto, leído antes de incluirlo, con enlace directo, interlocutor, qué se discute, por qué importa para el capítulo y una cita textual breve con traducción propia.
+- `app.js`: navegación, progreso de lectura, diccionario de palabras nuevas, el archivo con buscador y un laboratorio interactivo por capítulo (doble gasto en la red, cadena de hashes, prueba de trabajo, bifurcación, emisión, árbol de Merkle, prueba SPV, armado de transacciones, privacidad y la calculadora de la sección 11 traducida del código en C del paper).
 
 ## Estado del contenido
 
 - Las explicaciones son paráfrasis editoriales y no reemplazan al [documento original](https://bitcoin.org/files/bitcoin-paper/bitcoin_es.pdf).
 - Las definiciones del diccionario y los textos de guía de los laboratorios están pendientes de revisión técnica.
-- El corpus de citas individuales, traducciones, licencias y revisión técnica está pendiente. No publicar atribuciones sin verificar. Para cada futura cita conservar: ID, texto original, traducción, fecha, interlocutor, URL primaria exacta, contexto, licencia, capítulos y revisión editorial.
+- Fuentes: se indexaron los 39 correos y 543 posts de foro de Satoshi en el Satoshi Nakamoto Institute (SNI), se leyeron 59 candidatos y se eligieron 39. Las citas son textuales del original en inglés tal como aparece en el SNI (licencia CC BY-SA 4.0); las traducciones son editoriales. Cuando el SNI no muestra el nombre del interlocutor, no se lo atribuye.
+- Para sumar una fuente: leerla entera, completar todos los campos de `sources.js` y no publicar citas sin copiarlas del original.
 - La marca textual es provisional: reemplazarla por el logo oficial del Mediakit.
 - El sitio no recopila datos. El progreso de lectura se guarda solo en el navegador de cada persona.
