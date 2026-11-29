@@ -55,7 +55,7 @@ function drawProgress(){
   const n=seen.size;$('#progTxt').textContent=n+' de 12 capítulos';$('#progBar').style.width=(n/12*100)+'%';
   $('#blocks').innerHTML=chapters.map((c,j)=>`<button class="blk ${j===active?'now':seen.has(j)?'seen':''}" data-go="${j}" aria-label="Capítulo ${j+1}: ${c.t}"><span class="n">${String(j+1).padStart(2,'0')}</span><span class="h">${fakeHash(j)}…</span><span class="t">${c.t}</span></button>`).join('');
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash='capitulo-'+(+b.dataset.go+1);$('#lectura').scrollIntoView()});
-  $('#nav').innerHTML='<div class="eyebrow">Índice</div>'+chapters.map((x,j)=>`<a class="${j===active?'active':''} ${seen.has(j)?'seen':''}" href="#capitulo-${j+1}"><i>${seen.has(j)&&j!==active?'✓':j+1}</i>${x.t}</a>`).join('')+'<p class="archive"><button class="btn ghost small" id="archive">Archivo de Satoshi</button></p>';
+  $('#nav').innerHTML='<div class="eyebrow">Índice</div>'+chapters.map((x,j)=>`<a class="${j===active?'active':''} ${seen.has(j)?'seen':''}" href="#capitulo-${j+1}"><i>${seen.has(j)&&j!==active?'✓':j+1}</i>${x.t}</a>`).join('')+'<p class="archive"><button class="btn ghost small" id="archive">Archivo de Satoshi</button></p><p class="archive reflink"><a href="#referencias">Las 8 referencias del paper</a></p>';
   $('#archive').onclick=()=>{location.hash='archivo'};
   const act=$('#nav a.active');if(act&&matchMedia('(max-width:880px)').matches){const nv=$('#nav');nv.scrollLeft=act.offsetLeft-nv.clientWidth/2+act.clientWidth/2}
   $('#startBtn').textContent=n&&n<12?'Seguir leyendo →':n===12?'Volver al capítulo 1 →':'Empezar por el capítulo 1 →';
@@ -86,7 +86,7 @@ function render(i){
     <div class="eyebrow">Capítulo ${i+1} de 12</div>
     <h2>${c.t}</h2>
     <p class="idea">${c.idea}</p>
-    <div class="chips"><a class="chip" target="_blank" rel="noopener" href="${pdf}#page=${c.p}">Página ${c.p} del original ↗</a>${srcs.length?`<a class="chip" href="#fuentes">${srcs.length} fuente${srcs.length===1?'':'s'} de Satoshi</a>`:''}${words.length?`<span class="chip">${words.length} palabra${words.length===1?'':'s'} nueva${words.length===1?'':'s'}</span>`:''}</div>
+    <div class="chips"><a class="chip" target="_blank" rel="noopener" href="${pdf}#page=${c.p}">Página ${c.p} del original ↗</a>${refs.filter(r=>r.ch.includes(i+1)).length?`<a class="chip" href="#referencias">El paper cita ${refs.filter(r=>r.ch.includes(i+1)).map(r=>'['+r.n+']').join('')}</a>`:''}${srcs.length?`<a class="chip" href="#fuentes">${srcs.length} fuente${srcs.length===1?'':'s'} de Satoshi</a>`:''}${words.length?`<span class="chip">${words.length} palabra${words.length===1?'':'s'} nueva${words.length===1?'':'s'}</span>`:''}</div>
   </div>
   <div class="layers"><span>Mostrar:</span>${toggles}</div>
   ${layers.explain?`
@@ -102,7 +102,7 @@ function render(i){
   ${layers.today?`<section class="card today"><div class="label">${icon.today}De 2008 a hoy</div><p>${c.hoy}</p></section>`:''}
   <section class="card quiz"><div class="label">${icon.quiz}Pensalo un minuto</div><p><b>${c.q[0]}</b></p><details><summary>Ver una respuesta posible</summary><p style="margin-top:8px">${c.q[1]}</p></details></section>
   ${layers.paper?`<section class="card original"><div class="label">${icon.original}Documento original</div><p>¿Querés leerlo con las palabras de Satoshi? <a target="_blank" rel="noopener" href="${pdf}#page=${c.p}">Abrí la página ${c.p} del PDF en español ↗</a></p></section>`:''}
-  <nav class="pager">${i?`<a href="#capitulo-${i}"><span class="eyebrow">← Anterior</span><b>${chapters[i-1].t}</b></a>`:''}${i<11?`<a class="next" href="#capitulo-${i+2}"><span class="eyebrow">Siguiente →</span><b>${chapters[i+1].t}</b></a>`:`<a class="next" href="#archivo"><span class="eyebrow">¡Terminaste! →</span><b>Explorar el archivo de Satoshi</b></a>`}</nav>`;
+  <nav class="pager">${i?`<a href="#capitulo-${i}"><span class="eyebrow">← Anterior</span><b>${chapters[i-1].t}</b></a>`:''}${i<11?`<a class="next" href="#capitulo-${i+2}"><span class="eyebrow">Siguiente →</span><b>${chapters[i+1].t}</b></a>`:`<a class="next" href="#archivo"><span class="eyebrow">¡Terminaste! →</span><b>Explorar el archivo de Satoshi</b></a>`}</nav>${i===11?puzzle():''}`;
   document.querySelectorAll('[data-layer]').forEach(x=>x.onchange=()=>{layers[x.dataset.layer]=x.checked;render(i)});
   const f=$('.chips a[href="#fuentes"]');if(f)f.onclick=e=>{e.preventDefault();$('#fuentes').scrollIntoView({behavior:'smooth'})};
   if(layers.lab)(labs[i]||(()=>{}))($('#lab'),epoch);
@@ -272,7 +272,26 @@ function archive(){
   update();
 }
 
+function puzzle(){return `<aside class="puzzle"><div><b>¿Te gustó el viaje? Armalo con tus manos.</b><span>El white paper de Bitcoin en un rompecabezas de madera de 1000 piezas.</span></div><a class="btn primary small" href="${SHOP}" target="_blank" rel="noopener">Ver el rompecabezas ↗</a><small>En la tienda elegí la opción <b>White Paper</b>.</small></aside>`}
+
+function references(){
+  epoch++;active=-1;drawProgress();
+  $('#article').innerHTML=`<div class="ch-head"><div class="eyebrow">Para seguir leyendo</div><h2>Las 8 referencias del paper</h2><p class="idea">Satoshi cita ocho trabajos. Ninguno es de Bitcoin, pero cada uno aporta una pieza: el registro público, el sellado de tiempo, la prueba de trabajo, el árbol de Merkle y la matemática de la carrera.</p><p class="muted">El PDF original solo trae enlace para dos de ellas. Buscamos el resto y revisamos cada enlace: que funcione y que sea el trabajo correcto.</p></div>
+  ${refs.map(r=>`<section class="card ref" id="ref-${r.n}"><div class="ref-n">[${r.n}]</div><div class="ref-body">
+    <div class="src-meta"><span>${r.who}</span><span>${r.year}</span></div>
+    <h3>${r.title}</h3><p class="muted">${r.where}</p>
+    <p><b>Dónde lo cita el paper.</b> ${r.cite}</p>
+    <p><b>De qué trata.</b> ${r.what}</p>
+    <p><b>Por qué importa.</b> ${r.why}</p>
+    ${r.note?`<p class="muted">${r.note}</p>`:''}
+    <div class="src-links">${r.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div>
+    <div class="chips">${r.ch.map(n=>`<a class="chip" href="#capitulo-${n}">Cap. ${n} · ${chapters[n-1].t}</a>`).join('')}</div>
+  </div></section>`).join('')}
+  ${puzzle()}`;
+}
+
 function route(){
+  if(location.hash==='#referencias'){references();$('#lectura').scrollIntoView();return}
   if(location.hash==='#archivo'){archive();$('#lectura').scrollIntoView();return}
   const n=Number(location.hash.replace('#capitulo-',''));
   if(n>=1&&n<=12){render(n-1);if(document.readyState==='complete')$('#lectura').scrollIntoView()}

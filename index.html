@@ -281,6 +281,20 @@ a.chip:hover{border-color:var(--orange)}
   .ztable b{font-size:9px}
 }
 
+/* Referencias y rompecabezas */
+.toc .reflink{margin-top:2px;padding-left:4px;font-size:14px}
+.toc .reflink a{display:inline;padding:0;color:var(--orange-ink);text-decoration:underline}
+.ref{grid-template-columns:auto 1fr;gap:16px}
+.ref-n{font:700 22px/1 var(--display);color:var(--orange-ink);padding-top:4px}
+.ref-body{display:grid;gap:8px;min-width:0}
+.ref h3{font-size:20px;line-height:1.25}
+.puzzle{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;border:1.5px dashed var(--orange);border-radius:var(--r);padding:16px 20px;background:var(--card)}
+.puzzle div{display:grid;gap:2px}
+.puzzle span{color:var(--ink-2);font-size:15px}
+.puzzle small{grid-column:1/-1;color:var(--ink-2);font-size:13px}
+.flinks{display:flex;flex-wrap:wrap;gap:8px 18px}
+@media (max-width:620px){.puzzle{grid-template-columns:1fr}.ref{grid-template-columns:1fr;gap:6px}}
+
 /* Archivo */
 .search{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:16px var(--text)}
 
@@ -337,12 +351,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 </main>
 
 <footer><div class="wrap">
-  <span>Proyecto educativo propuesto para Bitcoin.ar · Edición 1.1. Las explicaciones son paráfrasis editoriales y no reemplazan al documento original.</span>
-  <a href="https://bitcoin.ar/mediakit/" target="_blank" rel="noopener">Identidad visual de Bitcoin.ar ↗</a>
+  <span>Proyecto educativo propuesto para Bitcoin.ar · Edición 1.2. Las explicaciones son paráfrasis editoriales y no reemplazan al documento original.</span>
+  <span class="flinks"><a href="#referencias">Referencias del paper</a><a href="https://games.rodo.es/rompecabezas" target="_blank" rel="noopener">Rompecabezas del white paper ↗</a><a href="https://bitcoin.ar/mediakit/" target="_blank" rel="noopener">Identidad visual de Bitcoin.ar ↗</a></span>
 </div></footer>
 
 <script src="content.js"></script>
 <script src="sources.js"></script>
+<script src="references.js"></script>
 <script src="app.js"></script>
 
 </body>
