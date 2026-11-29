@@ -35,7 +35,7 @@ const icon={
   warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg>',
   quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>'
 };
-const $=s=>document.querySelector(s),pdf='https://bitcoin.ar/bitcoinwhitepaperoriginal.pdf';
+const $=s=>document.querySelector(s),pdf='https://bitcoin.org/bitcoin.pdf';
 let active=-1,epoch=0;
 const layers={explain:true,lab:true,history:true,words:true,today:true,paper:true};
 const layerNames={explain:'Explicación',lab:'Laboratorio',history:'Lo que discutió Satoshi',words:'Palabras nuevas',today:'De 2008 a hoy',paper:'Original'};
