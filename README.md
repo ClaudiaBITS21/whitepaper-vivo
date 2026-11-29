@@ -20,7 +20,7 @@ Es un sitio estático: no necesita compilación, dependencias ni backend.
 
 ## Estado del contenido
 
-- Las explicaciones son paráfrasis editoriales y no reemplazan al [documento original](https://bitcoin.org/files/bitcoin-paper/bitcoin_es.pdf).
+- Las explicaciones son paráfrasis editoriales y no reemplazan al [documento original](https://bitcoin.ar/bitcoinwhitepaperoriginal).
 - Las definiciones del diccionario y los textos de guía de los laboratorios están pendientes de revisión técnica.
 - Fuentes: se indexaron los 39 correos y 543 posts de foro de Satoshi en el Satoshi Nakamoto Institute (SNI), se leyeron 59 candidatos y se eligieron 39. Las citas son textuales del original en inglés tal como aparece en el SNI (licencia CC BY-SA 4.0); las traducciones son editoriales. Cuando el SNI no muestra el nombre del interlocutor, no se lo atribuye.
 - Para sumar una fuente: leerla entera, completar todos los campos de `sources.js` y no publicar citas sin copiarlas del original.
