@@ -297,13 +297,16 @@ a.chip:hover{border-color:var(--orange)}
 .sato-svg .k{fill:#141c1c}.sato-svg .w{fill:#fff}
 .sato-av{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ff7900;overflow:hidden;vertical-align:middle}
 .sato-av svg{width:100%;height:100%;display:block}
-.sato-talk{--w:250px;margin:6px 0 22px;padding:20px 20px 0;border-radius:22px;background:#ff7900;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start}
-.sato-bubble{position:relative;z-index:1;margin-left:calc(var(--w) * 296 / 1273);background:#141c1c;color:#fbf4ea;border-radius:26px 26px 26px 0;padding:14px 20px 16px;line-height:1.5;max-width:min(62ch,calc(100% - var(--w) * 296 / 1273))}
-.sato-bubble b{display:block;font:700 12px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;color:#ff9a3d;margin-bottom:4px}
-.sato-bubble a{color:#ffb36b}
-.sato-talk>.sato-svg{display:block;width:var(--w);height:auto;margin-top:calc(var(--w) * -51.6 / 1273 - 1px)}
-.hero .sato-talk{--w:200px;margin:4px 0 22px}
-@media (max-width:600px){.sato-talk{--w:170px;padding:16px 14px 0}.sato-bubble{padding:12px 16px 14px}}
+.sato-talk{--w:250px;margin:6px 0 22px;padding:16px 16px 0;border-radius:22px;background:#fbf4ea;overflow:hidden}
+.sato-talk.alt{background:#ff7900}
+.sato-stage{position:relative;min-height:calc(var(--w) * 813 / 1273)}
+.sato-draw{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sato-globo{fill:#fffdf9;stroke:#ff7900;stroke-width:2;stroke-linejoin:round}
+.sato-text{position:relative;z-index:1;color:#141c1c;line-height:1.5;padding:16px 22px calc(var(--w) * 518.7 / 1273 + 18px) calc(var(--w) * 482 / 1273 + 18px);max-width:calc(62ch + var(--w) * 482 / 1273)}
+.sato-text b{display:block;font:700 12px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;color:#a14b00;margin-bottom:4px}
+.sato-text a{color:#a14b00}
+.hero .sato-talk{--w:210px;margin:4px 0 22px}
+@media (max-width:600px){.sato-talk{--w:180px;padding:12px 10px 0}.sato-text{padding-left:calc(var(--w) * 482 / 1273 + 12px);padding-right:16px}}
 .sato-ask{border-color:var(--orange)}
 .sato-ask .label{color:var(--orange-ink)}
 .sato-qs{display:grid;gap:8px;margin:12px 0}
