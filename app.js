@@ -75,14 +75,17 @@ function srcCard(s,showChapters){
   </article>`;
 }
 
-const satoAv=()=>`<span class="sato-av" aria-hidden="true"><img src="${SATO.img}" alt="" loading="lazy" onerror="this.remove()"></span>`;
+const satoSvg=vb=>`<svg class="sato-svg" viewBox="${vb}" aria-hidden="true" focusable="false">${SATO.art}</svg>`;
+const satoAv=()=>`<span class="sato-av" aria-hidden="true">${satoSvg('300 110 560 560')}</span>`;
+// El globo nace del hocico: su borde inferior apoya sobre la parte superior del hocico (y=184.6, desde x=620).
+const satoTalk=(title,html)=>`<figure class="sato-talk" role="note" aria-label="Sato dice"><div class="sato-bubble"><b>${title}</b>${html}</div>${satoSvg('324 133 1273 813')}</figure>`;
 const satoPrompt=(i,q)=>`Estoy leyendo el capítulo ${i+1} ("${chapters[i].t}") del white paper de Bitcoin en el Whitepaper Vivo de Bitcoin.ar. ${q}`;
 function satoAsk(i){
   if(!SATO.gpt)return '';
   const qs=SATO.chapters[i].preguntas;
   return `<section class="card sato-ask"><div class="label">${satoAv()}Profundizá con Sato</div><p>¿Te quedó una duda? Sato, el honey badger de Bitcoin.ar, responde en ChatGPT. Elegí una pregunta o escribí la tuya.</p><div class="sato-qs">${qs.map((q,k)=>`<a class="sato-q" target="_blank" rel="noopener" data-k="${k}" href="${SATO.gpt}?q=${encodeURIComponent(satoPrompt(i,q))}">${q}<span aria-hidden="true">↗</span></a>`).join('')}<a class="sato-q free" target="_blank" rel="noopener" href="${SATO.gpt}">Hacerle mi propia pregunta<span aria-hidden="true">↗</span></a></div><p class="muted" id="satoNote">Al elegir una pregunta también la copiamos: si no aparece escrita en el chat, pegala. Sato es una IA y puede equivocarse; ante la duda, volvé al texto original.</p></section>`;
 }
-(function(){const h=$('#satoHello');if(h)h.innerHTML=`<aside class="sato-say">${satoAv()}<div class="bubble"><b>¡Hola! Soy Sato 👋</b>El honey badger de Bitcoin.ar (no confundir con Satoshi). Te acompaño en los 12 capítulos con datos y consejos${SATO.gpt?`, y si te quedan dudas, <a href="${SATO.gpt}" target="_blank" rel="noopener">preguntame en ChatGPT ↗</a>`:''}.</div></aside>`;const f=$('#satoFoot');if(f&&SATO.gpt){f.href=SATO.gpt;f.hidden=false}})();
+(function(){const h=$('#satoHello');if(h)h.innerHTML=satoTalk('¡Hola! Soy Sato 👋',`El honey badger de Bitcoin.ar (no confundir con Satoshi). Te acompaño en los 12 capítulos con datos y consejos${SATO.gpt?`, y si te quedan dudas, <a href="${SATO.gpt}" target="_blank" rel="noopener">preguntame en ChatGPT ↗</a>`:''}.`);const f=$('#satoFoot');if(f&&SATO.gpt){f.href=SATO.gpt;f.hidden=false}})();
 function render(i){
   epoch++;active=i;seen.add(i);saveSeen();drawProgress();
   const c=chapters[i];
@@ -96,7 +99,7 @@ function render(i){
     <p class="idea">${c.idea}</p>
     <div class="chips"><a class="chip" target="_blank" rel="noopener" href="${pdf}#page=${c.p}">Página ${c.p} del original ↗</a>${refs.filter(r=>r.ch.includes(i+1)).length?`<a class="chip" href="#referencias">El paper cita ${refs.filter(r=>r.ch.includes(i+1)).map(r=>'['+r.n+']').join('')}</a>`:''}${srcs.length?`<a class="chip" href="#fuentes">${srcs.length} fuente${srcs.length===1?'':'s'} de Satoshi</a>`:''}${words.length?`<span class="chip">${words.length} palabra${words.length===1?'':'s'} nueva${words.length===1?'':'s'}</span>`:''}</div>
   </div>
-  <aside class="sato-say">${satoAv()}<div class="bubble"><b>Sato dice</b>${SATO.chapters[i].dice}</div></aside>
+  ${satoTalk('Sato dice',SATO.chapters[i].dice)}
   <div class="layers"><span>Mostrar:</span>${toggles}</div>
   ${layers.explain?`
   <section class="card explain"><div class="label">${icon.explain}El problema</div><div class="prose">${c.problema}</div></section>

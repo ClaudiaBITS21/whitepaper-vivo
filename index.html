@@ -294,15 +294,16 @@ a.chip:hover{border-color:var(--orange)}
 .puzzle small{grid-column:1/-1;color:var(--ink-2);font-size:13px}
 .flinks{display:flex;flex-wrap:wrap;gap:8px 18px}
 /* Sato, el honey badger de Bitcoin.ar */
-.sato-av{position:relative;flex:none;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--orange-soft);overflow:hidden;vertical-align:middle}
-.sato-av::before{content:"🦡";font-size:24px}
-.sato-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%;background:var(--orange-soft)}
-.label .sato-av{width:30px;height:30px}.label .sato-av::before{font-size:16px}
-.sato-say{display:flex;gap:12px;align-items:flex-end;margin:4px 0 18px}
-.sato-say .sato-av{width:56px;height:56px;border:2px solid var(--orange)}
-.bubble{position:relative;background:var(--card);border:1.5px solid var(--orange);border-radius:18px 18px 18px 4px;padding:12px 16px;line-height:1.5;max-width:62ch}
-.bubble b{display:block;font:700 12px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--orange-ink);margin-bottom:4px}
-.hero .sato-say{margin:4px 0 22px}
+.sato-svg .k{fill:#141c1c}.sato-svg .w{fill:#fff}
+.sato-av{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ff7900;overflow:hidden;vertical-align:middle}
+.sato-av svg{width:100%;height:100%;display:block}
+.sato-talk{--w:250px;margin:6px 0 22px;padding:20px 20px 0;border-radius:22px;background:#ff7900;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start}
+.sato-bubble{position:relative;z-index:1;margin-left:calc(var(--w) * 296 / 1273);background:#141c1c;color:#fbf4ea;border-radius:26px 26px 26px 0;padding:14px 20px 16px;line-height:1.5;max-width:min(62ch,calc(100% - var(--w) * 296 / 1273))}
+.sato-bubble b{display:block;font:700 12px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;color:#ff9a3d;margin-bottom:4px}
+.sato-bubble a{color:#ffb36b}
+.sato-talk>.sato-svg{display:block;width:var(--w);height:auto;margin-top:calc(var(--w) * -51.6 / 1273 - 1px)}
+.hero .sato-talk{--w:200px;margin:4px 0 22px}
+@media (max-width:600px){.sato-talk{--w:170px;padding:16px 14px 0}.sato-bubble{padding:12px 16px 14px}}
 .sato-ask{border-color:var(--orange)}
 .sato-ask .label{color:var(--orange-ink)}
 .sato-qs{display:grid;gap:8px;margin:12px 0}
@@ -369,15 +370,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 </main>
 
 <footer><div class="wrap">
-  <span>Proyecto educativo propuesto para Bitcoin.ar · Edición 1.3. Las explicaciones son paráfrasis editoriales y no reemplazan al documento original.</span>
+  <span>Proyecto educativo propuesto para Bitcoin.ar · Edición 1.4. Las explicaciones son paráfrasis editoriales y no reemplazan al documento original.</span>
   <span class="flinks"><a href="#referencias">Referencias del paper</a><a id="satoFoot" target="_blank" rel="noopener" hidden>Preguntale a Sato ↗</a><a href="https://games.rodo.es/rompecabezas" target="_blank" rel="noopener">Rompecabezas del white paper ↗</a><a href="https://bitcoin.ar/mediakit/" target="_blank" rel="noopener">Identidad visual de Bitcoin.ar ↗</a></span>
 </div></footer>
 
-<script src="content.js?v=1.3"></script>
-<script src="sources.js?v=1.3"></script>
-<script src="references.js?v=1.3"></script>
-<script src="sato.js?v=1.3"></script>
-<script src="app.js?v=1.3"></script>
+<script src="content.js?v=1.4"></script>
+<script src="sources.js?v=1.4"></script>
+<script src="references.js?v=1.4"></script>
+<script src="sato.js?v=1.4"></script>
+<script src="app.js?v=1.4"></script>
 
 </body>
 </html>
