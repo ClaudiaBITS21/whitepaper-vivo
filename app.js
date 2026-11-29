@@ -75,6 +75,14 @@ function srcCard(s,showChapters){
   </article>`;
 }
 
+const satoAv=()=>`<span class="sato-av" aria-hidden="true"><img src="${SATO.img}" alt="" loading="lazy" onerror="this.remove()"></span>`;
+const satoPrompt=(i,q)=>`Estoy leyendo el capítulo ${i+1} ("${chapters[i].t}") del white paper de Bitcoin en el Whitepaper Vivo de Bitcoin.ar. ${q}`;
+function satoAsk(i){
+  if(!SATO.gpt)return '';
+  const qs=SATO.chapters[i].preguntas;
+  return `<section class="card sato-ask"><div class="label">${satoAv()}Profundizá con Sato</div><p>¿Te quedó una duda? Sato, el honey badger de Bitcoin.ar, responde en ChatGPT. Elegí una pregunta o escribí la tuya.</p><div class="sato-qs">${qs.map((q,k)=>`<a class="sato-q" target="_blank" rel="noopener" data-k="${k}" href="${SATO.gpt}?q=${encodeURIComponent(satoPrompt(i,q))}">${q}<span aria-hidden="true">↗</span></a>`).join('')}<a class="sato-q free" target="_blank" rel="noopener" href="${SATO.gpt}">Hacerle mi propia pregunta<span aria-hidden="true">↗</span></a></div><p class="muted" id="satoNote">Al elegir una pregunta también la copiamos: si no aparece escrita en el chat, pegala. Sato es una IA y puede equivocarse; ante la duda, volvé al texto original.</p></section>`;
+}
+(function(){const h=$('#satoHello');if(h)h.innerHTML=`<aside class="sato-say">${satoAv()}<div class="bubble"><b>¡Hola! Soy Sato 👋</b>El honey badger de Bitcoin.ar (no confundir con Satoshi). Te acompaño en los 12 capítulos con datos y consejos${SATO.gpt?`, y si te quedan dudas, <a href="${SATO.gpt}" target="_blank" rel="noopener">preguntame en ChatGPT ↗</a>`:''}.</div></aside>`;const f=$('#satoFoot');if(f&&SATO.gpt){f.href=SATO.gpt;f.hidden=false}})();
 function render(i){
   epoch++;active=i;seen.add(i);saveSeen();drawProgress();
   const c=chapters[i];
@@ -88,6 +96,7 @@ function render(i){
     <p class="idea">${c.idea}</p>
     <div class="chips"><a class="chip" target="_blank" rel="noopener" href="${pdf}#page=${c.p}">Página ${c.p} del original ↗</a>${refs.filter(r=>r.ch.includes(i+1)).length?`<a class="chip" href="#referencias">El paper cita ${refs.filter(r=>r.ch.includes(i+1)).map(r=>'['+r.n+']').join('')}</a>`:''}${srcs.length?`<a class="chip" href="#fuentes">${srcs.length} fuente${srcs.length===1?'':'s'} de Satoshi</a>`:''}${words.length?`<span class="chip">${words.length} palabra${words.length===1?'':'s'} nueva${words.length===1?'':'s'}</span>`:''}</div>
   </div>
+  <aside class="sato-say">${satoAv()}<div class="bubble"><b>Sato dice</b>${SATO.chapters[i].dice}</div></aside>
   <div class="layers"><span>Mostrar:</span>${toggles}</div>
   ${layers.explain?`
   <section class="card explain"><div class="label">${icon.explain}El problema</div><div class="prose">${c.problema}</div></section>
@@ -96,15 +105,17 @@ function render(i){
   ${layers.lab?`<section class="card lab"><div class="label">${icon.lab}Probalo vos</div><div id="lab" style="display:grid;gap:12px"></div></section>`:''}
   ${layers.explain?`
   <section class="card why"><div class="label">${icon.why}¿Por qué funciona?</div><div class="prose">${c.porque}</div><p class="muted">Explicación editorial, no es una cita de Satoshi.</p></section>
-  <section class="card warnc"><div class="label">${icon.warn}Ojo con esto</div><ul class="oj">${c.ojo.map(x=>`<li>${x}</li>`).join('')}</ul></section>`:''}
+  <section class="card warnc"><div class="label">${satoAv()}Sato te avisa: ojo con esto</div><ul class="oj">${c.ojo.map(x=>`<li>${x}</li>`).join('')}</ul></section>`:''}
   ${layers.history&&srcs.length?`<section class="card hist" id="fuentes"><div class="label">${icon.hist}Lo que discutió Satoshi</div><p class="muted">Elegimos los mensajes en los que Satoshi trata este tema de verdad. Cada uno está leído, enlazado directo y resumido. Las citas son textuales del original en inglés; la traducción es nuestra.</p>${main.map(s=>srcCard(s,false)).join('')}${more.length?`<details class="more"><summary>Otros ${more.length} mensajes que también tocan este tema</summary><div style="display:grid;gap:12px;margin-top:12px">${more.map(s=>srcCard(s,true)).join('')}</div></details>`:''}<p><a href="#archivo">Ver el archivo completo, con buscador ↗</a></p></section>`:''}
   ${layers.words&&words.length?`<section class="card words"><div class="label">${icon.words}Palabras nuevas</div><dl>${words.map(([k,v])=>`<div><dt>${k}</dt><dd>${v[0]}</dd></div>`).join('')}</dl></section>`:''}
   ${layers.today?`<section class="card today"><div class="label">${icon.today}De 2008 a hoy</div><p>${c.hoy}</p></section>`:''}
+  ${satoAsk(i)}
   <section class="card quiz"><div class="label">${icon.quiz}Pensalo un minuto</div><p><b>${c.q[0]}</b></p><details><summary>Ver una respuesta posible</summary><p style="margin-top:8px">${c.q[1]}</p></details></section>
   ${layers.paper?`<section class="card original"><div class="label">${icon.original}Documento original</div><p>¿Querés leerlo con las palabras de Satoshi? <a target="_blank" rel="noopener" href="${pdf}#page=${c.p}">Abrí la página ${c.p} del PDF original ↗</a></p></section>`:''}
   <nav class="pager">${i?`<a href="#capitulo-${i}"><span class="eyebrow">← Anterior</span><b>${chapters[i-1].t}</b></a>`:''}${i<11?`<a class="next" href="#capitulo-${i+2}"><span class="eyebrow">Siguiente →</span><b>${chapters[i+1].t}</b></a>`:`<a class="next" href="#archivo"><span class="eyebrow">¡Terminaste! →</span><b>Explorar el archivo de Satoshi</b></a>`}</nav>${i===11?puzzle():''}`;
   document.querySelectorAll('[data-layer]').forEach(x=>x.onchange=()=>{layers[x.dataset.layer]=x.checked;render(i)});
   const f=$('.chips a[href="#fuentes"]');if(f)f.onclick=e=>{e.preventDefault();$('#fuentes').scrollIntoView({behavior:'smooth'})};
+  document.querySelectorAll('.sato-q[data-k]').forEach(a=>a.onclick=()=>{const t=satoPrompt(i,SATO.chapters[i].preguntas[+a.dataset.k]);try{navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{const n=$('#satoNote');if(n)n.textContent='Listo: copiamos la pregunta. Si no aparece escrita en el chat de Sato, pegala y enviala.'}).catch(()=>{})}catch(e){}});
   if(layers.lab)(labs[i]||(()=>{}))($('#lab'),epoch);
 }
 

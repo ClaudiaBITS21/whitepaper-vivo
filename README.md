@@ -16,6 +16,7 @@ Es un sitio estático: no necesita compilación, dependencias ni backend.
 - `index.html`: estructura y estilos (paleta y tipografías del Mediakit de Bitcoin.ar: Space Grotesk e Inter).
 - `content.js`: los 12 capítulos. Cada uno tiene: la idea, el problema que resuelve, cómo funciona paso a paso, un caso contado de punta a punta, por qué funciona, errores comunes, de 2008 a hoy y una pregunta para pensar.
 - `sources.js`: el archivo de Satoshi curado y las 8 referencias del paper con enlaces verificados (`references.js`). Cada entrada es un correo o post concreto, leído antes de incluirlo, con enlace directo, interlocutor, qué se discute, por qué importa para el capítulo y una cita textual breve con traducción propia.
+- `sato.js`: Sato, el honey badger de Bitcoin.ar, acompaña cada capítulo (comentario inicial, "Sato te avisa" y preguntas para profundizar en su GPT). El enlace al GPT está en una sola línea (`SATO.gpt`): si OpenAI discontinúa los GPT, se cambia ahí o se deja vacío para ocultar los botones.
 - `app.js`: navegación, progreso de lectura, diccionario de palabras nuevas, el archivo con buscador y un laboratorio interactivo por capítulo (doble gasto en la red, cadena de hashes, prueba de trabajo, bifurcación, emisión, árbol de Merkle, prueba SPV, armado de transacciones, privacidad y la calculadora de la sección 11 traducida del código en C del paper).
 
 ## Estado del contenido
