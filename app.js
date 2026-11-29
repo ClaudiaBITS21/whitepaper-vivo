@@ -35,7 +35,7 @@ const icon={
   warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg>',
   quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>'
 };
-const $=s=>document.querySelector(s),pdf='https://bitcoin.org/files/bitcoin-paper/bitcoin_es.pdf';
+const $=s=>document.querySelector(s),pdf='https://bitcoin.ar/bitcoinwhitepaperoriginal.pdf';
 let active=-1,epoch=0;
 const layers={explain:true,lab:true,history:true,words:true,today:true,paper:true};
 const layerNames={explain:'Explicación',lab:'Laboratorio',history:'Lo que discutió Satoshi',words:'Palabras nuevas',today:'De 2008 a hoy',paper:'Original'};
@@ -101,7 +101,7 @@ function render(i){
   ${layers.words&&words.length?`<section class="card words"><div class="label">${icon.words}Palabras nuevas</div><dl>${words.map(([k,v])=>`<div><dt>${k}</dt><dd>${v[0]}</dd></div>`).join('')}</dl></section>`:''}
   ${layers.today?`<section class="card today"><div class="label">${icon.today}De 2008 a hoy</div><p>${c.hoy}</p></section>`:''}
   <section class="card quiz"><div class="label">${icon.quiz}Pensalo un minuto</div><p><b>${c.q[0]}</b></p><details><summary>Ver una respuesta posible</summary><p style="margin-top:8px">${c.q[1]}</p></details></section>
-  ${layers.paper?`<section class="card original"><div class="label">${icon.original}Documento original</div><p>¿Querés leerlo con las palabras de Satoshi? <a target="_blank" rel="noopener" href="${pdf}#page=${c.p}">Abrí la página ${c.p} del PDF en español ↗</a></p></section>`:''}
+  ${layers.paper?`<section class="card original"><div class="label">${icon.original}Documento original</div><p>¿Querés leerlo con las palabras de Satoshi? <a target="_blank" rel="noopener" href="${pdf}#page=${c.p}">Abrí la página ${c.p} del PDF original ↗</a></p></section>`:''}
   <nav class="pager">${i?`<a href="#capitulo-${i}"><span class="eyebrow">← Anterior</span><b>${chapters[i-1].t}</b></a>`:''}${i<11?`<a class="next" href="#capitulo-${i+2}"><span class="eyebrow">Siguiente →</span><b>${chapters[i+1].t}</b></a>`:`<a class="next" href="#archivo"><span class="eyebrow">¡Terminaste! →</span><b>Explorar el archivo de Satoshi</b></a>`}</nav>${i===11?puzzle():''}`;
   document.querySelectorAll('[data-layer]').forEach(x=>x.onchange=()=>{layers[x.dataset.layer]=x.checked;render(i)});
   const f=$('.chips a[href="#fuentes"]');if(f)f.onclick=e=>{e.preventDefault();$('#fuentes').scrollIntoView({behavior:'smooth'})};
