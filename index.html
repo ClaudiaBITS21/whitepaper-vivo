@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El Whitepaper Vivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: cálido y aireado. Una "cadena de bloques" de 12 capítulos como mapa, lectura en tarjetas por capas, colores de la paleta oficial bitcoin.ar */
+:root{
+  --orange:#ff7900; --orange-soft:#ffe6cf; --orange-ink:#a14b00;
+  --blue:#13a1e8; --blue-soft:#dcf0fb; --blue-ink:#006a9e;
+  --ink:#141c1c; --ink-2:#4a5553; --line:#eadfcf;
+  --bg:#fbf4ea; --card:#fffdf9; --night:#141c1c; --on-night:#fbf4ea;
+  --green:#2f9e6b;
+  --display:"Space Grotesk",Inter,system-ui,sans-serif;
+  --text:Inter,-apple-system,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --r:18px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --orange:#ff8a24; --orange-soft:#3a2614; --orange-ink:#ffb36b;
+  --blue:#3db4f0; --blue-soft:#132d3b; --blue-ink:#8fd3f7;
+  --ink:#f4ece1; --ink-2:#b5bdbb; --line:#2c3636;
+  --bg:#101616; --card:#182121; --night:#0a0f0f; --on-night:#fbf4ea; --green:#4cc48c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --orange:#ff8a24; --orange-soft:#3a2614; --orange-ink:#ffb36b;
+  --blue:#3db4f0; --blue-soft:#132d3b; --blue-ink:#8fd3f7;
+  --ink:#f4ece1; --ink-2:#b5bdbb; --line:#2c3636;
+  --bg:#101616; --card:#182121; --night:#0a0f0f; --on-night:#fbf4ea; --green:#4cc48c; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 var(--text)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--orange-ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;letter-spacing:-.02em;margin:0}
+p{margin:0}
+.eyebrow{font:600 12px/1.4 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+
+/* Barra superior */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--night)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--night);color:var(--on-night)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.brand{font:700 20px/1 var(--display);color:inherit;text-decoration:none;letter-spacing:-.02em}
+.brand b{color:var(--orange)}
+.progress{display:flex;align-items:center;gap:10px;font-size:13px;color:#c9c2b8}
+.meter{width:120px;height:8px;border-radius:99px;background:#2d3838;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--orange);border-radius:99px;transition:width .4s}
+
+/* Portada */
+.hero{padding-block:48px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero>*{min-width:0}
+.hello{display:inline-flex;align-items:center;gap:8px;background:var(--orange-soft);color:var(--orange-ink);font-weight:600;font-size:14px;padding:6px 14px;border-radius:99px}
+.hero h1{font-size:clamp(44px,7vw,84px);line-height:.98;letter-spacing:-.045em;margin:18px 0 18px}
+.hero h1 span{color:var(--orange)}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--ink-2);max-width:34ch}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 26px}
+.steps span{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:99px;font-weight:600;font-size:14px}
+.steps em{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--text);border:0;border-radius:99px;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn.primary{background:var(--orange);color:#1a1000;box-shadow:0 6px 0 -1px #c45d00}
+.btn.primary:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.small{padding:10px 16px;font-size:14px}
+
+/* Cadena de capítulos */
+.chain{background:var(--night);border-radius:28px;padding:22px;color:var(--on-night);position:relative}
+.chain .eyebrow{color:#c9c2b8;margin-bottom:14px;display:flex;justify-content:space-between;gap:8px}
+.blocks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative}
+.blk{position:relative;background:#1f2a2a;border:1.5px solid #34403f;border-radius:14px;padding:10px;color:inherit;text-align:left;cursor:pointer;font:inherit;transition:transform .15s,border-color .15s,background .15s;min-width:0}
+.blk:hover{transform:translateY(-3px);border-color:var(--orange)}
+.blk .n{font:700 20px/1 var(--display)}
+.blk .h{display:block;font:11px/1.2 var(--mono);color:#8e9a98;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.blk .t{display:block;font-size:11.5px;line-height:1.25;margin-top:4px;color:#d9d2c8;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.5em}
+.blk.seen{background:#3a2a1a;border-color:#7a4a1c}
+.blk.seen .n::after{content:" ✓";color:var(--orange);font-size:14px}
+.blk.now{background:var(--orange);border-color:var(--orange);color:#1a1000}
+.blk.now .h,.blk.now .t{color:#3d2000}
+.blk:not(:nth-child(4n))::after{content:"";position:absolute;right:-13px;top:50%;width:12px;height:2px;background:#4a5756}
+.chain small{display:block;margin-top:14px;font-size:12.5px;color:#a8b1af}
+
+/* Lectura */
+.reader{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 64px);display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;padding-block:28px 60px}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px);align-self:start;display:grid;gap:4px}
+.toc .eyebrow{margin-bottom:8px}
+.toc a{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.25}
+.toc a:hover{background:var(--card)}
+.toc a i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);font:600 12px/1 var(--display);font-style:normal}
+.toc a.seen i{background:var(--orange-soft);border-color:var(--orange-soft);color:var(--orange-ink)}
+.toc a.active{background:var(--card);font-weight:600;box-shadow:0 0 0 1.5px var(--line)}
+.toc a.active i{background:var(--orange);border-color:var(--orange);color:#1a1000}
+.toc .archive{margin-top:14px}
+
+article{min-width:0;display:grid;gap:18px}
+.ch-head{display:grid;gap:10px}
+.ch-head h2{font-size:clamp(32px,4.5vw,52px);line-height:1.05}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--ink-2);text-decoration:none}
+a.chip:hover{border-color:var(--orange)}
+.layers{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:16px;background:var(--card);border:1px dashed var(--line)}
+.layers>span{font-size:13px;color:var(--ink-2);align-self:center;margin-right:4px}
+.toggle{position:relative}
+.toggle input{position:absolute;opacity:0;pointer-events:none}
+.toggle span{display:inline-block;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:600;border:1.5px solid var(--line);color:var(--ink-2);cursor:pointer;user-select:none}
+.toggle input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.toggle input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+
+.card{border-radius:var(--r);padding:22px 24px;background:var(--card);border:1px solid var(--line);display:grid;gap:10px;min-width:0}
+.card .label{display:flex;align-items:center;gap:8px;font:700 12px/1 var(--text);letter-spacing:.07em;text-transform:uppercase}
+.card .label svg{width:18px;height:18px;flex:none}
+.explain .label{color:var(--orange-ink)}
+.explain h3{font-size:clamp(22px,2.6vw,28px);line-height:1.2}
+.explain .simple{display:flex;gap:14px;align-items:flex-start;background:var(--orange-soft);border-radius:14px;padding:14px 16px;margin-top:4px}
+.explain .simple b{flex:none;font:700 13px/1.6 var(--display);color:var(--orange-ink)}
+.original{background:transparent;border-style:dashed}
+.original .label{color:var(--ink-2)}
+.lab{background:var(--card);border:2px solid var(--orange);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:18px 18px}
+.lab .label{color:var(--orange-ink)}
+.lab h3{font-size:22px}
+.hist{background:var(--blue-soft);border-color:transparent}
+.hist .label{color:var(--blue-ink)}
+.hist .src{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--card);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.hist .src:hover{outline:2px solid var(--blue)}
+.hist .src small{color:var(--ink-2);font-size:12.5px}
+.today{background:var(--night);color:var(--on-night);border-color:transparent}
+.today .label{color:var(--orange)}
+.today p{font-size:17px}
+.words{background:transparent;border-color:var(--line)}
+.words .label{color:var(--green)}
+.words dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.words div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.words dt{font:700 15px/1.3 var(--display)}
+.words dd{margin:2px 0 0;font-size:14px;color:var(--ink-2)}
+.muted{color:var(--ink-2);font-size:14px}
+
+/* Controles del laboratorio */
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lab button{font:600 14px/1 var(--text);border:0;border-radius:99px;padding:11px 18px;cursor:pointer;background:var(--ink);color:var(--bg)}
+.lab button.secondary{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.lab input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px var(--text)}
+.lab select{padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.lab input[type=range]{width:100%;accent-color:var(--orange)}
+.lab label{font-size:14px;font-weight:600;display:block}
+.lab pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--night);color:#ffd2a8;padding:14px;border-radius:12px;font:13px/1.5 var(--mono)}
+.lab #result{font-weight:600}
+.lab details{background:var(--bg);border-radius:12px;padding:10px 14px}
+.lab summary{cursor:pointer;font-weight:600;color:var(--orange-ink)}
+.bar{display:flex;height:28px;overflow:hidden;border-radius:99px;background:var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.num{font-variant-numeric:tabular-nums}
+
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.pager a{display:grid;gap:4px;padding:16px 18px;border-radius:var(--r);border:1.5px solid var(--line);text-decoration:none;color:var(--ink);background:var(--card)}
+.pager a:hover{border-color:var(--orange)}
+.pager a b{font:700 18px/1.2 var(--display)}
+.pager .next{text-align:right;grid-column:2}
+
+/* Archivo */
+.search{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:16px var(--text)}
+
+footer{border-top:1px solid var(--line);padding-block:28px;font-size:13.5px;color:var(--ink-2)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+
+@media (max-width:880px){
+  .hero{grid-template-columns:1fr;padding-block:30px 10px;gap:28px}
+  .reader{grid-template-columns:1fr;gap:18px}
+  .toc{position:static;display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}
+  .toc .eyebrow,.toc .archive{display:none}
+  .toc a{flex:none;padding:6px 10px 6px 6px;border:1px solid var(--line);border-radius:99px;font-size:13.5px}
+  .progress span{display:none}
+}
+@media (max-width:480px){
+  .blocks{grid-template-columns:repeat(3,1fr);gap:10px}
+  .blk:not(:nth-child(4n))::after{display:none}
+  .blk:not(:nth-child(3n))::after{content:"";display:block;position:absolute;right:-11px;top:50%;width:10px;height:2px;background:#4a5756}
+  .pager{grid-template-columns:1fr}
+  .pager .next{grid-column:1}
+  .card{padding:18px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://bitcoin.ar" target="_blank" rel="noopener"><b>{₿}</b> bitcoin.ar</a>
+  <div class="progress" aria-live="polite"><span id="progTxt">0 de 12 capítulos</span><div class="meter" aria-hidden="true"><i id="progBar" style="width:0%"></i></div></div>
+</div></header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="hello">¡Hola! No hace falta saber nada de antes</span>
+      <h1>El Whitepaper <span>Vivo.</span></h1>
+      <p class="lead">En 2008, Satoshi Nakamoto publicó 9 páginas que dieron origen a Bitcoin. Acá las recorremos juntos, capítulo por capítulo, con explicaciones simples y experimentos para tocar.</p>
+      <div class="steps"><span><em>1</em>Leer</span><span><em>2</em>Entender</span><span><em>3</em>Verificar</span></div>
+      <div class="cta">
+        <a class="btn primary" href="#capitulo-1" id="startBtn">Empezar por el capítulo 1 →</a>
+        <a class="btn ghost" href="https://bitcoin.org/files/bitcoin-paper/bitcoin_es.pdf" target="_blank" rel="noopener">Ver el PDF original ↗</a>
+      </div>
+    </div>
+    <div class="chain" aria-label="Mapa de capítulos">
+      <div class="eyebrow"><span>Tu cadena de lectura</span><span>12 bloques</span></div>
+      <div class="blocks" id="blocks"></div>
+      <small>Cada capítulo es un bloque. Los que ya leíste se pintan de naranja, como una cadena que vas construyendo.</small>
+    </div>
+  </div>
+
+  <div class="wrap reader" id="lectura">
+    <nav class="toc" id="nav" aria-label="Capítulos"></nav>
+    <article id="article"></article>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <span>Proyecto educativo propuesto para Bitcoin.ar · Edición 1.0. Las explicaciones son paráfrasis editoriales y no reemplazan al documento original.</span>
+  <a href="https://bitcoin.ar/mediakit/" target="_blank" rel="noopener">Identidad visual de Bitcoin.ar ↗</a>
+</div></footer>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
