@@ -75,14 +75,28 @@ function srcCard(s,showChapters){
   </article>`;
 }
 
-const satoAv=()=>`<span class="sato-av" aria-hidden="true"><img src="${SATO.img}" alt="" loading="lazy" onerror="this.remove()"></span>`;
+const satoSvg=vb=>`<svg class="sato-svg" viewBox="${vb}" aria-hidden="true" focusable="false">${SATO.art}</svg>`;
+const satoAv=()=>`<span class="sato-av" aria-hidden="true">${satoSvg('300 110 560 560')}</span>`;
+// Sato habla: el globo es una sola forma con Sato. Su contorno arranca en la nariz (806,184.6),
+// sube, rodea el texto, baja y termina en el final del cuerpo (la cola, 1596.8,661). El borde de abajo
+// es la silueta de Sato: lomo, y la hendidura entre cabeza y cuerpo (691.7,427.2) queda como piquito.
+const satoTalk=(title,html,alt)=>`<figure class="sato-talk${alt?' alt':''}" role="note" aria-label="Sato dice"><div class="sato-stage"><svg class="sato-draw" aria-hidden="true" focusable="false"></svg><div class="sato-text"><b>${title}</b>${html}</div></div></figure>`;
+const satoRO=typeof ResizeObserver!=='undefined'?new ResizeObserver(es=>es.forEach(e=>drawSato(e.target))):null;
+function drawSato(st){
+  const fig=st.closest('.sato-talk'),W=parseFloat(getComputedStyle(fig).getPropertyValue('--w'))||240,k=W/1273,Wc=st.clientWidth,H=st.clientHeight,oy=H-813*k;
+  const P=(x,y)=>`${((x-324)*k).toFixed(1)} ${(oy+(y-133)*k).toFixed(1)}`,X=x=>(x-324)*k,Y=y=>oy+(y-133)*k,r=22,t=1.5,R=Wc-1.5,bot=Y(661);
+  const d=`M ${P(806,184.6)} L ${X(806).toFixed(1)} ${t+r} Q ${X(806).toFixed(1)} ${t} ${(X(806)+r).toFixed(1)} ${t} L ${R-r} ${t} Q ${R} ${t} ${R} ${t+r} L ${R} ${(bot-r).toFixed(1)} Q ${R} ${bot.toFixed(1)} ${R-r} ${bot.toFixed(1)} L ${P(1596.8,661)} C ${P(1596.8,559)} ${P(1514.1,476.3)} ${P(1412.2,476.3)} L ${P(1342.7,476.3)} L ${P(1342.7,427.3)} L ${P(691.7,427.2)} C ${P(763.5,366.9)} ${P(805.2,278.2)} ${P(806,184.6)} Z`;
+  const svg=st.querySelector('.sato-draw');svg.setAttribute('viewBox',`0 0 ${Wc} ${H}`);
+  svg.innerHTML=`<path class="sato-globo" d="${d}"/><g class="sato-svg" transform="translate(0 ${oy.toFixed(1)}) scale(${k}) translate(-324 -133)">${SATO.art}</g>`;
+}
+function initSato(root){(root||document).querySelectorAll('.sato-stage').forEach(st=>{drawSato(st);if(satoRO)satoRO.observe(st)})}
 const satoPrompt=(i,q)=>`Estoy leyendo el capítulo ${i+1} ("${chapters[i].t}") del white paper de Bitcoin en el Whitepaper Vivo de Bitcoin.ar. ${q}`;
 function satoAsk(i){
   if(!SATO.gpt)return '';
   const qs=SATO.chapters[i].preguntas;
   return `<section class="card sato-ask"><div class="label">${satoAv()}Profundizá con Sato</div><p>¿Te quedó una duda? Sato, el honey badger de Bitcoin.ar, responde en ChatGPT. Elegí una pregunta o escribí la tuya.</p><div class="sato-qs">${qs.map((q,k)=>`<a class="sato-q" target="_blank" rel="noopener" data-k="${k}" href="${SATO.gpt}?q=${encodeURIComponent(satoPrompt(i,q))}">${q}<span aria-hidden="true">↗</span></a>`).join('')}<a class="sato-q free" target="_blank" rel="noopener" href="${SATO.gpt}">Hacerle mi propia pregunta<span aria-hidden="true">↗</span></a></div><p class="muted" id="satoNote">Al elegir una pregunta también la copiamos: si no aparece escrita en el chat, pegala. Sato es una IA y puede equivocarse; ante la duda, volvé al texto original.</p></section>`;
 }
-(function(){const h=$('#satoHello');if(h)h.innerHTML=`<aside class="sato-say">${satoAv()}<div class="bubble"><b>¡Hola! Soy Sato 👋</b>El honey badger de Bitcoin.ar (no confundir con Satoshi). Te acompaño en los 12 capítulos con datos y consejos${SATO.gpt?`, y si te quedan dudas, <a href="${SATO.gpt}" target="_blank" rel="noopener">preguntame en ChatGPT ↗</a>`:''}.</div></aside>`;const f=$('#satoFoot');if(f&&SATO.gpt){f.href=SATO.gpt;f.hidden=false}})();
+(function(){const h=$('#satoHello');if(h)h.innerHTML=satoTalk('¡Hola! Soy Sato 👋',`El honey badger de Bitcoin.ar (no confundir con Satoshi). Te acompaño en los 12 capítulos con datos y consejos${SATO.gpt?`, y si te quedan dudas, <a href="${SATO.gpt}" target="_blank" rel="noopener">preguntame en ChatGPT ↗</a>`:''}.`);initSato(h);const f=$('#satoFoot');if(f&&SATO.gpt){f.href=SATO.gpt;f.hidden=false}})();
 function render(i){
   epoch++;active=i;seen.add(i);saveSeen();drawProgress();
   const c=chapters[i];
@@ -96,7 +110,7 @@ function render(i){
     <p class="idea">${c.idea}</p>
     <div class="chips"><a class="chip" target="_blank" rel="noopener" href="${pdf}#page=${c.p}">Página ${c.p} del original ↗</a>${refs.filter(r=>r.ch.includes(i+1)).length?`<a class="chip" href="#referencias">El paper cita ${refs.filter(r=>r.ch.includes(i+1)).map(r=>'['+r.n+']').join('')}</a>`:''}${srcs.length?`<a class="chip" href="#fuentes">${srcs.length} fuente${srcs.length===1?'':'s'} de Satoshi</a>`:''}${words.length?`<span class="chip">${words.length} palabra${words.length===1?'':'s'} nueva${words.length===1?'':'s'}</span>`:''}</div>
   </div>
-  <aside class="sato-say">${satoAv()}<div class="bubble"><b>Sato dice</b>${SATO.chapters[i].dice}</div></aside>
+  ${satoTalk('Sato dice',SATO.chapters[i].dice,i%2===1)}
   <div class="layers"><span>Mostrar:</span>${toggles}</div>
   ${layers.explain?`
   <section class="card explain"><div class="label">${icon.explain}El problema</div><div class="prose">${c.problema}</div></section>
@@ -116,6 +130,7 @@ function render(i){
   document.querySelectorAll('[data-layer]').forEach(x=>x.onchange=()=>{layers[x.dataset.layer]=x.checked;render(i)});
   const f=$('.chips a[href="#fuentes"]');if(f)f.onclick=e=>{e.preventDefault();$('#fuentes').scrollIntoView({behavior:'smooth'})};
   document.querySelectorAll('.sato-q[data-k]').forEach(a=>a.onclick=()=>{const t=satoPrompt(i,SATO.chapters[i].preguntas[+a.dataset.k]);try{navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{const n=$('#satoNote');if(n)n.textContent='Listo: copiamos la pregunta. Si no aparece escrita en el chat de Sato, pegala y enviala.'}).catch(()=>{})}catch(e){}});
+  initSato($('#article'));
   if(layers.lab)(labs[i]||(()=>{}))($('#lab'),epoch);
 }
 
